@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.jasgc" path="/org/gnome/shell/extensions/jasgc/">
+    <key name="zone-1" type="s">
+      <default>''</default>
+      <summary>First extra timezone (IANA id, empty = unused)</summary>
+    </key>
+    <key name="zone-2" type="s">
+      <default>''</default>
+      <summary>Second extra timezone (IANA id, empty = unused)</summary>
+    </key>
+    <key name="label-1" type="s">
+      <default>''</default>
+      <summary>Label override for zone 1 (empty = auto)</summary>
+    </key>
+    <key name="label-2" type="s">
+      <default>''</default>
+      <summary>Label override for zone 2 (empty = auto)</summary>
+    </key>
+  </schema>
+</schemalist>

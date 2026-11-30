@@ -1,0 +1,9 @@
+{
+  "uuid": "jasgc@royjosephargumido.github.io",
+  "name": "jasgc",
+  "description": "just another simple gnome clock: the top bar clock with your local time plus up to two other timezones.",
+  "url": "https://github.com/royjosephargumido/jasgc",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.jasgc",
+  "version-name": "1.0.0"
+}

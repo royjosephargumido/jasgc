@@ -1,0 +1,66 @@
+# Checks every pull request and every push to main: the gjs and node unit
+# tests, the syntax and schema check, and a test build of the release zip.
+# On a pull request it also checks the title, which becomes the commit on main
+# when the pull request is squash-merged, and so decides the release.
+
+name: CI
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: Pull request title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # The same rule tools/changelog.mjs uses to group commits in the release notes.
+      - name: Check the title is a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          rule='^(feat|fix|update|chore|docs|refactor|test|perf|ci|build|revert)(\([a-z0-9._/-]+\))?!?: .+$'
+          if [[ ! "$TITLE" =~ $rule ]]; then
+            echo "::error::The title \"$TITLE\" is not '<type>: <summary>'. Use feat, fix, update, chore, docs, refactor, test, perf, ci, build, or revert. The squash merge turns the title into the commit on main, which decides the release."
+            exit 1
+          fi
+
+  checks:
+    name: Tests, check, pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install gjs, schema, timezone, and zip tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gjs libglib2.0-bin tzdata zip unzip
+
+      - name: Unit tests
+        run: make test
+
+      - name: Syntax and schema check
+        run: make check
+
+      - name: Build the zip
+        run: tools/pack.sh

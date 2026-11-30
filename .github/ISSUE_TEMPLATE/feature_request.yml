@@ -1,0 +1,23 @@
+name: Feature request
+description: Something you want jasgc to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The task you want to get done, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like jasgc to do
+      description: How it would look in the top bar, or work in Preferences.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you have tried
+      description: Workarounds, or other clock extensions that already do this.

@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in jasgc does not work as described in the README.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a security problem, do not open an issue. Follow SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the top bar showed instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set Timezone 1 to Pacific/Auckland.
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: zones
+    attributes:
+      label: Timezones and labels
+      description: The timezones and any label overrides you set in Preferences. Run `dconf dump /org/gnome/shell/extensions/jasgc/` and paste the output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: jasgc-version
+    attributes:
+      label: jasgc version
+      description: Run `gnome-extensions info jasgc@royjosephargumido.github.io` and copy the `Version` line.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and GNOME Shell versions
+      description: Run `gnome-shell --version` and `lsb_release -d`.
+      placeholder: Ubuntu 26.04, GNOME Shell 50.1
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed jasgc
+      options:
+        - Release zip
+        - From source with make install
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Run `journalctl --user -b -o cat | grep 'jasgc:'` and paste the lines from around the problem.
+      render: text
